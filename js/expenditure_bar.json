@@ -1,0 +1,53 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 420,
+  "height": 280,
+  "data": {
+    "url": "data/tourism_state_clean.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.Measure == 'Regional expenditure' && datum.Quarter == '2025-12'"
+    },
+    {
+      "calculate": "toNumber(datum.Value)",
+      "as": "Expenditure"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 4,
+    "color": "#4E79A7"
+  },
+  "encoding": {
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "Expenditure",
+      "type": "quantitative",
+      "title": "Regional expenditure ($M)"
+    },
+    "tooltip": [
+      {
+        "field": "State",
+        "type": "nominal",
+        "title": "State/Territory"
+      },
+      {
+        "field": "Expenditure",
+        "type": "quantitative",
+        "title": "December expenditure ($M)",
+        "format": ",.0f"
+      }
+    ]
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

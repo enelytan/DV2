@@ -1,0 +1,112 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 640,
+  "height": 420,
+  "data": {
+    "url": "data/tourism_map_clean.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#ffffff",
+        "strokeWidth": 3,
+        "cornerRadius": 8
+      },
+      "encoding": {
+        "x": {
+          "field": "X",
+          "type": "ordinal",
+          "axis": null
+        },
+        "y": {
+          "field": "Y",
+          "type": "ordinal",
+          "axis": null,
+          "sort": "ascending"
+        },
+        "color": {
+          "field": "Expenditure",
+          "type": "quantitative",
+          "title": "Expenditure ($M)",
+          "scale": {
+            "scheme": "viridis"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "State",
+            "type": "nominal",
+            "title": "State/Territory"
+          },
+          {
+            "field": "Expenditure",
+            "type": "quantitative",
+            "title": "December expenditure ($M)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "color": "white",
+        "stroke": "#222222",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "x": {
+          "field": "X",
+          "type": "ordinal",
+          "axis": null
+        },
+        "y": {
+          "field": "Y",
+          "type": "ordinal",
+          "axis": null,
+          "sort": "ascending"
+        },
+        "text": {
+          "field": "Abbr",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 13,
+        "dy": 26,
+        "color": "white",
+        "stroke": "#222222",
+        "strokeWidth": 0.35
+      },
+      "encoding": {
+        "x": {
+          "field": "X",
+          "type": "ordinal",
+          "axis": null
+        },
+        "y": {
+          "field": "Y",
+          "type": "ordinal",
+          "axis": null,
+          "sort": "ascending"
+        },
+        "text": {
+          "field": "Expenditure",
+          "type": "quantitative",
+          "format": ","
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

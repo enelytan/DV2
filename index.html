@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Population Diversity and Domestic Tourism Demand in Australia</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="page">
+
+    <section class="hero">
+      <h1>Population Diversity and Domestic Tourism Demand in Australia</h1>
+      <p>
+        Australia’s domestic tourism economy is shaped by where people travel,
+        how long they stay, and how much they spend. This visualisation explores
+        domestic tourism patterns in 2025 and connects them with Australia’s changing
+        population diversity.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Domestic tourism in 2025</h2>
+      <p>
+        Trips, visitor nights and regional expenditure reveal different patterns
+        of domestic tourism demand across Australian states and territories.
+      </p>
+
+      <div class="grid three">
+        <div class="chart-card">
+          <h3>Total domestic trips by quarter</h3>
+          <div id="trips_line"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Visitor nights by quarter</h3>
+          <div id="nights_line"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Regional expenditure by quarter</h3>
+          <div id="expenditure_line"></div>
+        </div>
+      </div>
+
+      <p class="insight">
+        Domestic tourism patterns differ depending on the measure used: trips show movement volume,
+        visitor nights show length of stay, and expenditure shows economic impact.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Which states lead domestic tourism?</h2>
+
+      <p>
+        New South Wales, Victoria and Queensland show the strongest domestic
+        tourism activity, but states differ depending on whether demand is
+        measured by trips, nights or expenditure.
+      </p>
+
+      <div class="grid three">
+        <div class="chart-card">
+          <h3>December 2025 trips by state</h3>
+          <div id="trips_bar"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>December 2025 expenditure ranking by state</h3>
+          <div id="expenditure_bar"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>December 2025 visitor nights by state</h3>
+          <div id="visitor_nights_bar"></div>
+        </div>
+      </div>
+
+      <div class="chart-card wide map-card">
+        <h3>December 2025 domestic tourism expenditure tile map</h3>
+        <p class="note">
+          This tile map places states and territories in approximate Australian positions and colours them by December 2025 domestic tourism expenditure.
+        </p>
+        <div id="tourism_expenditure_map"></div>
+      </div>
+
+      <p class="insight">
+        New South Wales, Victoria and Queensland lead domestic tourism activity, but the map shows
+        that expenditure is not evenly distributed across all states and territories.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Seasonal expenditure pattern</h2>
+      <p>
+        The heatmap shows how regional expenditure changes by state and quarter.
+        Brighter cells indicate stronger tourism spending.
+      </p>
+
+      <div class="chart-card wide">
+        <h3>State × quarter regional expenditure</h3>
+        <div id="expenditure_heatmap"></div>
+      </div>
+
+      <p class="insight">
+        The December quarter shows stronger expenditure in several states, reflecting the importance
+        of holiday-period travel in domestic tourism.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Spending intensity</h2>
+      <p>
+        Total expenditure does not tell the full story. A state may have high spending because
+        many people visit, while another may have higher spending per visitor night.
+      </p>
+
+      <div class="chart-card wide">
+      <h3>Estimated spend per visitor night, December 2025</h3>
+      <p class="note">
+        Derived measure: regional expenditure ($M) × 1000 ÷ visitor nights ('000).
+      </p>
+      <div id="spend_per_night_lollipop"></div>
+      </div>
+
+      <p class="insight">
+        This derived chart combines expenditure and visitor nights to show tourism intensity,
+        not just tourism volume. It helps compare how much economic value is generated per visitor night.
+     </p>
+    </section>
+
+    <section class="section">
+      <h2>Population diversity</h2>
+      <p>
+        Australia’s overseas-born population is concentrated differently across
+        states. These social and cultural links may influence domestic travel,
+        especially visiting friends and relatives.
+      </p>
+
+      <div class="grid two">
+        <div class="chart-card">
+          <h3>Top countries of birth in Australia</h3>
+          <div id="birth_country_bar"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Overseas-born percentage by state</h3>
+          <div id="overseas_state_bar"></div>
+        </div>
+      </div>
+
+      <p class="insight">
+        The population data shows Australia’s strong international connections, which may support
+        travel linked to family visits, cultural ties and domestic movement between states.
+      </p>
+    </section>
+
+    <section class="section conclusion">
+      <h2>Key insight</h2>
+      <p>
+        Domestic tourism demand is not only about destinations. It is also shaped
+        by population structure, social links and state-level economic activity.
+        The strongest tourism states are also major population centres, making
+        them important areas for future visitor planning.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Data sources:</strong> Tourism Research Australia Domestic Tourism
+        Statistics, December Quarter 2025; Australian Bureau of Statistics
+        Population by Country of Birth, June 2025.
+      </p>
+      <p>Created by Shi Jie Tan, 2026.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

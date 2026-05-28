@@ -1,0 +1,40 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 420,
+  "height": 300,
+  "data": {
+    "url": "data/tourism_state_clean.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.Measure == 'Total domestic trips' && datum.Quarter == '2025-12'"
+    }
+  ],
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "Value",
+      "type": "quantitative",
+      "title": "Total domestic trips ('000)"
+    },
+    "tooltip": [
+      {
+        "field": "State",
+        "type": "nominal"
+      },
+      {
+        "field": "Value",
+        "type": "quantitative",
+        "title": "Trips ('000)"
+      }
+    ]
+  }
+}

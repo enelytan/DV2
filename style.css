@@ -1,0 +1,146 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f5fb;
+  color: #222;
+}
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.hero {
+  background: #ffffff;
+  padding: 42px;
+  border-radius: 22px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+h1 {
+  font-size: 42px;
+  line-height: 1.1;
+  margin: 0 0 18px;
+  color: #32104f;
+}
+
+h2 {
+  font-size: 28px;
+  margin: 0 0 10px;
+  color: #32104f;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 0 0 14px;
+  color: #32104f;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.section {
+  margin: 40px 0;
+}
+
+.grid {
+  display: grid;
+  gap: 26px;
+  margin-top: 22px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 2 charts per row = safer and longer-looking charts */
+.grid.three {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.chart-card.wide {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.map-card {
+  margin-top: 26px;
+}
+
+.note {
+  font-size: 14px;
+  color: #666;
+  margin-top: -4px;
+}
+
+.insight {
+  background: #f1ecf8;
+  border-left: 5px solid #6f3aa8;
+  padding: 12px 16px;
+  margin-top: 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #333;
+}
+
+.conclusion {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+footer {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid #ccc;
+  color: #555;
+}
+
+footer p {
+  font-size: 14px;
+}
+
+.vega-embed,
+.vega-embed > div,
+.vega-embed canvas,
+.vega-embed svg {
+  max-width: 100%;
+}
+
+.chart-card.wide .vega-embed {
+  width: 100%;
+}
+
+/* On smaller screens, show 1 chart per row */
+@media (max-width: 900px) {
+  .grid.two,
+  .grid.three {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    padding: 24px 16px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .hero {
+    padding: 30px;
+  }
+}

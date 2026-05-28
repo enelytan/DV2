@@ -1,0 +1,40 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 420,
+  "height": 300,
+  "data": {
+    "url": "data/population_state_clean.csv"
+  },
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "OverseasBornPercent",
+      "type": "quantitative",
+      "title": "Overseas-born population (%)"
+    },
+    "tooltip": [
+      {
+        "field": "State",
+        "type": "nominal"
+      },
+      {
+        "field": "OverseasBornPercent",
+        "type": "quantitative",
+        "title": "Overseas-born (%)"
+      },
+      {
+        "field": "OverseasBorn",
+        "type": "quantitative",
+        "title": "Overseas-born population"
+      }
+    ]
+  }
+}

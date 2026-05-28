@@ -1,0 +1,11 @@
+vegaEmbed("#trips_line", "js/trips_line.json", { actions: false });
+vegaEmbed("#nights_line", "js/nights_line.json", { actions: false });
+vegaEmbed("#expenditure_line", "js/expenditure_line.json", { actions: false });
+vegaEmbed("#trips_bar", "js/trips_bar.json", { actions: false });
+vegaEmbed("#expenditure_bar", "js/expenditure_bar.json", { actions: false });
+vegaEmbed("#expenditure_heatmap", "js/expenditure_heatmap.json", { actions: false });
+vegaEmbed("#birth_country_bar", "js/birth_country_bar.json", { actions: false });
+vegaEmbed("#overseas_state_bar", "js/overseas_state_bar.json", { actions: false });
+vegaEmbed("#visitor_nights_bar", "js/visitor_nights_bar.json", { actions: false });
+vegaEmbed("#tourism_expenditure_map", "js/tourism_expenditure_map.json", { actions: false });
+vegaEmbed("#spend_per_night_lollipop", "js/spend_per_night_lollipop.json", { actions: false });

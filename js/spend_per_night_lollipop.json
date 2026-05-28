@@ -1,0 +1,63 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 760,
+  "height": 360,
+  "data": {
+    "url": "data/tourism_intensity_clean.csv"
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 4
+  },
+  "encoding": {
+    "y": {
+      "field": "State",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "SpendPerNight",
+      "type": "quantitative",
+      "title": "Estimated spend per visitor night ($)"
+    },
+    "color": {
+      "field": "SpendPerNight",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "viridis"
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "State",
+        "type": "nominal",
+        "title": "State/Territory"
+      },
+      {
+        "field": "SpendPerNight",
+        "type": "quantitative",
+        "title": "Spend per visitor night ($)",
+        "format": ",.0f"
+      },
+      {
+        "field": "Expenditure",
+        "type": "quantitative",
+        "title": "Expenditure ($M)",
+        "format": ",.0f"
+      },
+      {
+        "field": "VisitorNights",
+        "type": "quantitative",
+        "title": "Visitor nights ('000)",
+        "format": ",.0f"
+      }
+    ]
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

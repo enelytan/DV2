@@ -1,0 +1,62 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 300,
+  "height": 240,
+  "data": {
+    "url": "data/tourism_state_clean.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.Measure == 'Regional expenditure'"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 3
+  },
+  "encoding": {
+    "x": {
+      "field": "Quarter",
+      "type": "ordinal",
+      "sort": ["2025-03", "2025-06", "2025-09", "2025-12"],
+      "title": "Quarter"
+    },
+    "y": {
+      "field": "Value",
+      "type": "quantitative",
+      "title": "Expenditure ($M)"
+    },
+    "color": {
+    "field": "State",
+    "type": "nominal",
+    "scale": {
+      "range": [
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#D55E00",
+        "#CC79A7",
+        "#56B4E9",
+        "#F0E442",
+        "#000000"
+      ]
+    } 
+    },
+    "tooltip": [
+      {
+        "field": "State",
+        "type": "nominal"
+      },
+      {
+        "field": "Quarter",
+        "type": "ordinal"
+      },
+      {
+        "field": "Value",
+        "type": "quantitative",
+        "title": "Expenditure ($M)"
+      }
+    ]
+  }
+}
